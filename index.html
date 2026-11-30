@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PhishPeel · Is this link a scam? Peel it open.</title>
+<meta name="description" content="Paste a suspicious link, text message or email headers. PhishPeel explains in plain English where it really goes, who really sent it, and which scam script it follows. Private: nothing leaves your device.">
+<meta property="og:title" content="PhishPeel · Is this link a scam? Peel it open.">
+<meta property="og:description" content="Paste a sketchy link, text or email. Get a plain-English verdict in one second. Runs entirely on your phone; nothing is uploaded.">
+<meta property="og:image" content="https://forrest-jones.github.io/phishpeel/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07130f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28"> PhishPeel</a><div class="tabs"><button class="tab on" data-tab="check">Check</button><button class="tab" data-tab="quiz">Spot the fake</button></div></nav>
+  <section id="check">
+    <h1>Got a weird text, link or email?<br><span class="grad">Peel it open.</span></h1>
+    <p class="lead">Paste it below. PhishPeel shows where a link <b>really</b> goes, who <b>really</b> sent an email, and which scam script a message follows, in plain English. It never clicks the link and never uploads anything.</p>
+    <div class="box">
+      <div class="boxhead"><span class="kind" id="kind">auto-detect</span><div><button class="mini" id="paste">Paste</button><button class="mini" id="clear">Clear</button></div></div>
+      <textarea id="in" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste a link, a text message, or full email headers (Gmail: ⋮ → Show original)…"></textarea>
+    </div>
+    <div class="examples"><span class="muted">Try a real-world scam:</span>
+      <button class="chip" data-ex="toll">🚗 Toll text</button><button class="chip" data-ex="email">✉️ PayPal email</button><button class="chip" data-ex="homograph">🍎 Fake Apple link</button><button class="chip" data-ex="at">@ trick</button><button class="chip" data-ex="safelink">🔒 Wrapped link</button><button class="chip" data-ex="mom">👩 “Hi Mum”</button><button class="chip" data-ex="legit">✅ Legit link</button>
+    </div>
+    <section id="out" class="out" aria-live="polite"></section>
+    <section class="how">
+      <div><h3>🔍 Reads, never clicks</h3><p>PhishPeel only looks at the text. It never visits the link, so it can’t trigger tracking, downloads or “you clicked” alerts to the scammer.</p></div>
+      <div><h3>🔒 Private by design</h3><p>All checks run in your browser. The page’s security policy blocks any network request, and it works in airplane mode.</p></div>
+      <div><h3>👵 Made for families</h3><p>One tap copies a plain-English summary you can text to a parent who asked “is this real?”.</p></div>
+    </section>
+    <section class="faq">
+      <details><summary>What does it check?</summary><p>Look-alike domains (rnicrosoft, paypa1, Cyrillic “аpple”), the @ trick, fake “.com-” addresses, brand names on the wrong domain, shorteners, free-hosting and tunnel domains, risky endings like .zip/.top/.vip, raw IPs, download links, open redirects, and wrapped links from Outlook Safe Links, Proofpoint, Google and Facebook (it unwraps them). For emails: display-name spoofing, Reply-To hijacks, SPF/DKIM/DMARC, and the server route. For texts: 16 current scam scripts, from unpaid tolls to “Hi Mum” to pig-butchering openers.</p></details>
+      <details><summary>Can it prove a link is safe?</summary><p>No tool can. A clean result means the address itself has no known tricks. If you didn’t expect the message, go to the company’s site or app yourself.</p></details>
+      <details><summary>How do I get email headers?</summary><p>Gmail: open the email → ⋮ → Show original → Copy to clipboard. Outlook: ⋯ → View → View message source. Apple Mail: View → Message → All Headers.</p></details>
+    </section>
+  </section>
+  <section id="quiz" hidden>
+    <h1>Spot the <span class="grad">fake</span>.</h1>
+    <p class="lead">Ten rounds of real-style scam links. Can you beat the scammers?</p>
+    <div id="qbody" class="qbody"></div>
+  </section>
+  <footer>Built by Forrest Jones · <a href="https://github.com/Forrest-Jones/phishpeel">Open source (MIT)</a> · No cookies, no analytics, no servers.</footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
